@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitalidad | Herboristería y Productos Orgánicos en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary: #4a6741;
+            --secondary: #8ba888;
+            --accent: #d4a373;
+            --bg-cream: #fefae0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .legal-page {
+            display: none;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        .nav-link-active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-stone-900 text-white p-4 z-[100] transform translate-y-0 transition-transform">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+            <p>Utilizamos cookies propias y de terceros para mejorar su experiencia. Al continuar navegando, acepta nuestra <button onclick="showPage('cookies')" class="underline">política de cookies</button>.</p>
+            <div class="flex gap-2">
+                <button onclick="acceptCookies()" class="bg-green-700 hover:bg-green-600 px-4 py-2 rounded">Aceptar</button>
+                <button onclick="acceptCookies()" class="bg-stone-700 hover:bg-stone-600 px-4 py-2 rounded">Rechazar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200">
+        <nav class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+                <div class="w-10 h-10 bg-green-700 rounded-full flex items-center justify-center text-white">
+                    <i class="fas fa-leaf text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold text-green-900 tracking-tight">Vitalidad</span>
+            </div>
+
+            <!-- Desktop Nav -->
+            <ul class="hidden md:flex gap-8 font-medium">
+                <li><a href="#inicio" onclick="showPage('home')" class="hover:text-green-700 transition">Inicio</a></li>
+                <li><a href="#servicios" onclick="showPage('home')" class="hover:text-green-700 transition">Productos</a></li>
+                <li><a href="#contacto" onclick="showPage('home')" class="hover:text-green-700 transition">Contacto</a></li>
+                <li class="flex items-center text-green-700"><i class="fas fa-phone mr-2"></i> 976 32 32 91</li>
+            </ul>
+
+            <button class="md:hidden text-2xl" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        
+        <!-- HOME PAGE -->
+        <section id="home-page" class="active-page">
+            
+            <!-- Hero -->
+            <section id="inicio" class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img src="https://herboristeriaholi.com/wp-content/uploads/2019/04/herboristeria-holi-easo-alimentacion.jpg" class="absolute inset-0 w-full h-full object-cover">
+                <div class="relative z-20 text-center text-white px-4 max-w-3xl">
+                    <div class="flex justify-center mb-4">
+                        <span class="bg-green-600/80 px-4 py-1 rounded-full text-sm uppercase tracking-widest">Natural & Orgánico</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl mb-6">Tu bienestar natural en Zaragoza</h1>
+                    <p class="text-xl mb-8 opacity-90">Herboristería, cosmética natural y alimentación ecológica seleccionada para cuidar de ti y del planeta.</p>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                        <a href="#servicios" class="bg-green-700 hover:bg-green-800 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105">Ver Productos</a>
+                        <a href="tel:976323291" class="bg-white text-green-900 px-8 py-4 rounded-lg hover:bg-stone-100 transition-all">Llamar Ahora</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats/Info -->
+            <section class="py-12 bg-green-900 text-white">
+                <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold mb-1">4,5/5</div>
+                        <div class="text-green-300 text-sm">Valoración en Google</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold mb-1">58+</div>
+                        <div class="text-green-300 text-sm">Reseñas Positivas</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold mb-1">100%</div>
+                        <div class="text-green-300 text-sm">Productos Bio</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold mb-1">KM 0</div>
+                        <div class="text-green-300 text-sm">Apoyo Local</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categorías Principal -->
+            <section id="servicios" class="py-20 max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl text-stone-800 mb-4">Nuestras Especialidades</h2>
+                    <div class="w-24 h-1 bg-green-700 mx-auto"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Herboristería -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group border border-stone-100">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://www.serveisactius.cat/sites/default/files/fotos_oficials/dietetica-herboristeria-eixample-12.jpg" alt="Herboristería" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">Herboristería</h3>
+                            <p class="text-stone-600 text-sm mb-4">Suplementos naturales y extractos de alta calidad para equilibrar tu organismo.</p>
+                            <span class="text-green-700 font-semibold text-sm">Ver selección →</span>
+                        </div>
+                    </div>
+
+                    <!-- Cosmética Natural -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group border border-stone-100">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://www.herdibel.com/wp-content/uploads/2021/07/DSC09376-e1626853204215-1.jpg" alt="Cosmética Natural" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">Cosmética Natural</h3>
+                            <p class="text-stone-600 text-sm mb-4">Cuidado personal libre de tóxicos. Cremas, aceites esenciales y jabones artesanos.</p>
+                            <span class="text-green-700 font-semibold text-sm">Ver selección →</span>
+                        </div>
+                    </div>
+
+                    <!-- Plantas Medicinales -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group border border-stone-100">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Plantas Medicinales" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">Plantas Medicinales</h3>
+                            <p class="text-stone-600 text-sm mb-4">Más de 200 variedades de plantas a granel para infusiones y remedios tradicionales.</p>
+                            <span class="text-green-700 font-semibold text-sm">Ver selección →</span>
+                        </div>
+                    </div>
+
+                    <!-- Alimentación Eco -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow group border border-stone-100">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Alimentación Ecológica" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">Alimentación Eco</h3>
+                            <p class="text-stone-600 text-sm mb-4">Superalimentos, cereales integrales y productos frescos con certificación ecológica.</p>
+                            <span class="text-green-700 font-semibold text-sm">Ver selección →</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacto & Mapa -->
+            <section id="contacto" class="py-20 bg-stone-100">
+                <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="text-4xl mb-6 text-stone-800">Ven a visitarnos</h2>
+                        <p class="text-lg text-stone-600 mb-8">Estamos situados en el corazón de Zaragoza, listos para asesorarte sobre tu salud de forma personalizada.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-green-700 p-3 rounded-lg text-white">
+                                    <i class="fas fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Dirección</h4>
+                                    <p class="text-stone-600">Av. de Navarra, 2, 50010 Zaragoza</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="bg-green-700 p-3 rounded-lg text-white">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Teléfono</h4>
+                                    <p class="text-stone-600">976 32 32 91</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="bg-green-700 p-3 rounded-lg text-white">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Horario</h4>
+                                    <p class="text-stone-600">Lunes a Viernes: 9:30 - 13:30 | 17:00 - 20:00<br>Sábados: 10:00 - 14:00</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Form -->
+                        <form class="mt-12 bg-white p-8 rounded-2xl shadow-sm border border-stone-200">
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <input type="text" placeholder="Nombre" class="p-3 border rounded-lg focus:ring-2 focus:ring-green-700 outline-none">
+                                <input type="email" placeholder="Email" class="p-3 border rounded-lg focus:ring-2 focus:ring-green-700 outline-none">
+                            </div>
+                            <textarea placeholder="¿En qué podemos ayudarte?" rows="4" class="w-full p-3 border rounded-lg mb-4 focus:ring-2 focus:ring-green-700 outline-none"></textarea>
+                            <button type="submit" class="w-full bg-green-900 text-white py-3 rounded-lg font-bold hover:bg-green-800 transition">Enviar Consulta</button>
+                        </form>
+                    </div>
+
+                    <div class="h-[600px] rounded-2xl overflow-hidden shadow-inner bg-stone-300">
+                        <!-- Placeholder Mapa -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.6565150824495!2d-0.9085817234606272!3d41.65022417978716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd591490214840d5%3A0xc3f8e5605d3b6a9a!2sAv.%20de%20Navarra%2C%202%2C%2050010%20Zaragoza!5e0!3m2!1ses!2ses!4v1711234567890!5m2!1ses!2ses" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- AVISO LEGAL -->
+        <section id="legal-page" class="legal-page py-20 max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl mb-8">Aviso Legal</h1>
+            <div class="prose prose-stone max-w-none text-stone-600 space-y-4">
+                <p><strong>1. Identificación del Titular</strong></p>
+                <p>En cumplimiento con el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSICE), se informan los siguientes datos identificativos:</p>
+                <ul class="list-disc pl-6">
+                    <li><strong>Titular:</strong> Herboristería Vitalidad (Nombre Comercial)</li>
+                    <li><strong>Dirección:</strong> Av. de Navarra, 2, 50010 Zaragoza, España</li>
+                    <li><strong>Teléfono:</strong> 976 32 32 91</li>
+                    <li><strong>CIF/NIF:</strong> [Insertar NIF real del negocio]</li>
+                    <li><strong>Email:</strong> contacto@vitalidadzaragoza.com (ejemplo)</li>
+                </ul>
+                <p><strong>2. Propiedad Intelectual</strong></p>
+                <p>Todos los contenidos del sitio web (textos, gráficos, fotografías, logotipos, etc.) son propiedad exclusiva de Vitalidad o de sus legítimos propietarios, estando protegidos por la legislación nacional e internacional.</p>
+                <p><strong>3. Condiciones de Uso</strong></p>
+                <p>El acceso al sitio web implica la aceptación de estas condiciones. El usuario se compromete a hacer un uso adecuado de los contenidos y servicios.</p>
+            </div>
+        </section>
+
+        <!-- POLÍTICA PRIVACIDAD -->
+        <section id="privacy-page" class="legal-page py-20 max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl mb-8">Política de Privacidad</h1>
+            <div class="prose prose-stone max-w-none text-stone-600 space-y-4">
+                <p><strong>1. Responsable del Tratamiento</strong></p>
+                <p>El responsable del tratamiento de los datos recabados en esta web es Vitalidad, con domicilio en Av. de Navarra, 2, 50010 Zaragoza.</p>
+                <p><strong>2. Finalidad de los Datos</strong></p>
+                <p>Los datos facilitados a través de formularios de contacto se utilizarán exclusivamente para responder a sus consultas y gestionar la relación con el cliente.</p>
+                <p><strong>3. Legitimación</strong></p>
+                <p>La base legal para el tratamiento de sus datos es el consentimiento del usuario al enviar sus datos mediante el formulario.</p>
+                <p><strong>4. Derechos</strong></p>
+                <p>Cualquier persona tiene derecho a obtener confirmación sobre si estamos tratando datos personales que les conciernen. Los interesados podrán acceder a sus datos, así como a solicitar la rectificación o supresión de los mismos dirigiéndose a nuestra dirección física o email.</p>
+            </div>
+        </section>
+
+        <!-- POLÍTICA COOKIES -->
+        <section id="cookies-page" class="legal-page py-20 max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl mb-8">Política de Cookies</h1>
+            <div class="prose prose-stone max-w-none text-stone-600 space-y-4">
+                <p><strong>¿Qué son las cookies?</strong></p>
+                <p>Una cookie es un pequeño fichero de texto que se almacena en su navegador cuando visita casi cualquier página web. Su utilidad es que la web sea capaz de recordar su visita cuando vuelva a navegar por esa página.</p>
+                <p><strong>Cookies utilizadas en este sitio:</strong></p>
+                <ul class="list-disc pl-6">
+                    <li><strong>Cookies técnicas:</strong> Son las más elementales y permiten, entre otras cosas, saber cuándo está navegando un humano o una aplicación automatizada.</li>
+                    <li><strong>Cookies de análisis:</strong> Recogen información sobre el tipo de navegación que está realizando, las secciones que más utiliza, etc.</li>
+                </ul>
+                <p><strong>Desactivación o eliminación de cookies</strong></p>
+                <p>En cualquier momento podrá ejercer su derecho de desactivación o eliminación de cookies de este sitio web. Estas acciones se realizan de forma diferente en función del navegador que esté usando.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6 text-white">
+                        <i class="fas fa-leaf text-green-500 text-2xl"></i>
+                        <span class="text-2xl font-bold tracking-tight">Vitalidad</span>
+                    </div>
+                    <p class="max-w-md">Especialistas en salud natural desde hace años en Zaragoza. Ofrecemos una cuidada selección de herboristería, cosmética y alimentación bio para un estilo de vida consciente.</p>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-4 uppercase text-sm tracking-widest">Legal</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="showPage('legal')" class="hover:text-green-500">Aviso Legal</button></li>
+                        <li><button onclick="showPage('privacy')" class="hover:text-green-500">Política de Privacidad</button></li>
+                        <li><button onclick="showPage('cookies')" class="hover:text-green-500">Política de Cookies</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-4 uppercase text-sm tracking-widest">Síguenos</h5>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-green-700 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-green-700 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-stone-800 pt-8 text-center text-xs">
+                &copy; 2024 Herboristería Vitalidad. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // SPA Simple Navigation
+        function showPage(pageId) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.active-page, .legal-page').forEach(page => {
+                page.style.display = 'none';
+            });
+
+            // Mostrar la seleccionada
+            if(pageId === 'home') {
+                document.getElementById('home-page').style.display = 'block';
+                window.scrollTo(0, 0);
+            } else if(pageId === 'legal') {
+                document.getElementById('legal-page').style.display = 'block';
+                window.scrollTo(0, 0);
+            } else if(pageId === 'privacy') {
+                document.getElementById('privacy-page').style.display = 'block';
+                window.scrollTo(0, 0);
+            } else if(pageId === 'cookies') {
+                document.getElementById('cookies-page').style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Cookie logic
+        function acceptCookies() {
+            document.getElementById('cookie-banner').style.transform = 'translateY(100%)';
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        window.onload = () => {
+            if(localStorage.getItem('cookiesAccepted')) {
+                document.getElementById('cookie-banner').style.display = 'none';
+            }
+        }
+
+        // Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        btn.addEventListener('click', () => {
+            // En una versión real aquí añadiríamos un menú lateral
+            alert("En una web real, aquí se abriría un menú lateral.");
+        });
+    </script>
+</body>
+</html>
